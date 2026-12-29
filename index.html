@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Manager</title>
+    <!-- an empty icon, so the browser does not ask for a missing favicon -->
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Cost Manager</h1>
+        <nav>
+            <button type="button" class="nav-button active" data-screen="screen-add">Add Cost</button>
+            <button type="button" class="nav-button" data-screen="screen-report">Detailed Report</button>
+            <button type="button" class="nav-button" data-screen="screen-pie">Pie Chart</button>
+            <button type="button" class="nav-button" data-screen="screen-bar">Bar Chart</button>
+            <button type="button" class="nav-button" data-screen="screen-settings">Settings</button>
+        </nav>
+    </header>
+
+    <main>
+        <p id="app-message" class="message" role="alert"></p>
+
+        <section id="screen-add" class="screen active">
+            <h2>Add Cost</h2>
+            <form id="add-form" novalidate>
+                <label for="add-sum">Sum</label>
+                <input type="number" id="add-sum" step="0.01" min="0.01">
+
+                <label for="add-currency">Currency</label>
+                <select id="add-currency"></select>
+
+                <label for="add-category">Category</label>
+                <select id="add-category">
+                    <option value="">Choose a category</option>
+                    <option value="Food">Food</option>
+                    <option value="Car">Car</option>
+                    <option value="Education">Education</option>
+                    <option value="Home">Home</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="add-description">Description</label>
+                <input type="text" id="add-description" maxlength="100">
+
+                <button type="submit">Add Cost</button>
+            </form>
+            <p id="add-message" class="message" role="status"></p>
+        </section>
+
+        <section id="screen-report" class="screen">
+            <h2>Detailed Report</h2>
+            <form id="report-form">
+                <label for="report-month">Month</label>
+                <select id="report-month"></select>
+
+                <label for="report-year">Year</label>
+                <select id="report-year"></select>
+
+                <label for="report-currency">Currency</label>
+                <select id="report-currency"></select>
+
+                <button type="submit">Show Report</button>
+            </form>
+            <p id="report-message" class="message" role="status"></p>
+            <h3 id="report-title"></h3>
+            <table id="report-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Sum</th>
+                        <th>Currency</th>
+                    </tr>
+                </thead>
+                <tbody id="report-body"></tbody>
+            </table>
+            <p id="report-total" class="total"></p>
+        </section>
+
+        <section id="screen-pie" class="screen">
+            <h2>Pie Chart</h2>
+            <form id="pie-form">
+                <label for="pie-month">Month</label>
+                <select id="pie-month"></select>
+
+                <label for="pie-year">Year</label>
+                <select id="pie-year"></select>
+
+                <label for="pie-currency">Currency</label>
+                <select id="pie-currency"></select>
+
+                <button type="submit">Show Chart</button>
+            </form>
+            <p id="pie-message" class="message" role="status"></p>
+            <h3 id="pie-title"></h3>
+            <div class="chart-box">
+                <canvas id="pie-canvas"></canvas>
+            </div>
+        </section>
+
+        <section id="screen-bar" class="screen">
+            <h2>Bar Chart</h2>
+            <form id="bar-form">
+                <label for="bar-year">Year</label>
+                <select id="bar-year"></select>
+
+                <label for="bar-currency">Currency</label>
+                <select id="bar-currency"></select>
+
+                <button type="submit">Show Chart</button>
+            </form>
+            <p id="bar-message" class="message" role="status"></p>
+            <h3 id="bar-title"></h3>
+            <div class="chart-box wide">
+                <canvas id="bar-canvas"></canvas>
+            </div>
+        </section>
+
+        <section id="screen-settings" class="screen">
+            <h2>Settings</h2>
+            <form id="settings-form" novalidate>
+                <label for="settings-url">Exchange Rates URL</label>
+                <input type="url" id="settings-url" placeholder="https://example.com/rates.json">
+
+                <button type="submit">Save</button>
+                <button type="button" id="settings-reset">Reset to Default</button>
+            </form>
+            <p id="settings-message" class="message" role="status"></p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4"></script>
+    <script src="js/db.js"></script>
+    <script src="js/exchangeService.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/addCost.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

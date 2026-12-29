@@ -1,0 +1,4 @@
+# Installed packages and local archives are not part of the project
+node_modules/
+*.zip
+.DS_Store

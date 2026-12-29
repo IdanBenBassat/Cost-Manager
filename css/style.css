@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+}
+
+header {
+    background: #1f3a5f;
+    color: #ffffff;
+    padding: 16px 32px;
+}
+
+header h1 {
+    margin: 0 0 12px;
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-button {
+    background: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+.nav-button.active {
+    background: #ffffff;
+    color: #1f3a5f;
+}
+
+main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* only the chosen screen is visible */
+.screen {
+    display: none;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 6px;
+}
+
+.screen.active {
+    display: block;
+}
+
+.screen h2 {
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+#add-form,
+#settings-form {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 360px;
+}
+
+input,
+select,
+button {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid #b8c2cc;
+    border-radius: 4px;
+}
+
+button {
+    cursor: pointer;
+    background: #2f6fb0;
+    border-color: #2f6fb0;
+    color: #ffffff;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #e1e6eb;
+}
+
+/* only a long description may break in the middle of a word */
+#report-table td:nth-child(3) {
+    overflow-wrap: anywhere;
+}
+
+.total {
+    font-weight: bold;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message {
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #eef2f6;
+}
+
+.message.success {
+    background: #e3f4e5;
+    color: #1d6b2a;
+}
+
+.message.error {
+    background: #fbe6e6;
+    color: #9b1c1c;
+}
+
+.chart-box {
+    max-width: 360px;
+    margin: 16px auto 0;
+}
+
+.chart-box.wide {
+    max-width: 100%;
+}
